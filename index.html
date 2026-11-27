@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Loonie: split every paycheque before you spend it</title>
+    <meta name="description" content="Loonie splits each paycheque into bills, essentials, people you owe and an emergency fund, tracks every bill by its due date, and reads your bank statements in your browser." />
+    <meta name="theme-color" content="#f3f4f8" />
+    <meta property="og:title" content="Loonie: split every paycheque before you spend it" />
+    <meta property="og:description" content="Bills by due date, people you owe, an emergency fund, and bank statements read in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // pick the theme before anything paints, so a dark-mode visitor never sees a white flash
+      try {
+        var t = (JSON.parse(localStorage.getItem("envelope:prefs") || "{}") || {}).theme;
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

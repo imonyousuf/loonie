@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/setup-auth.mjs --prod && npx convex deploy --cmd 'npm run build'",
+  "rewrites": [{ "source": "/((?!assets/|favicon\\.svg|og\\.jpg).*)", "destination": "/index.html" }]
+}
